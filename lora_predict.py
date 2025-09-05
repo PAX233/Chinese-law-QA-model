@@ -1,4 +1,4 @@
-from math import trunc
+import tqdm
 import config
 import json
 import os
@@ -7,8 +7,9 @@ from transformers import AutoTokenizer, AutoModelForSequenceClassification
 from peft import PeftModel
 
 def lora_predict(model_path,data_path,texts):
-    with open(os.path.join(data_path,"./accusation_id.json"), "r", encoding="utf-8") as f:
+    with open(os.path.join(data_path,"accusation_id.json"), "r", encoding="utf-8") as f:
         accusation_id = json.load(f)
+    id_accusation = dict([[int(value), key] for key, value in accusation_id.items()])
     model_name = model_path
     tokenizer = AutoTokenizer.from_pretrained(model_name, trust_remote_code = True)
     model = AutoModelForSequenceClassification.from_pretrained(
@@ -24,12 +25,12 @@ def lora_predict(model_path,data_path,texts):
     predicts = []
     with torch.no_grad():
         model.eval()
-        for text in texts:
+        for text in tqdm.tqdm(texts,desc="predict"):
             tokens = tokenizer.encode(text,truncation=True,return_tensors="pt").to(model.device)
             result = model(tokens).logits
             p = torch.softmax(result,dim=-1)[0]
             index = int(torch.argmax(p))
-            predict_label = accusation_id[index]
+            predict_label = id_accusation[index]
             predicts.append(predict_label)
     return predicts
 
