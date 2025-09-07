@@ -36,7 +36,7 @@ def lora_predict(model_path,data_path,texts):
 
 
 if __name__ == "__main__":
-    text = ["公诉机关起诉指控，被告人张某某秘密窃取他人财物，价值2210元，××数额较大，其行为已触犯《中华人民共和国刑法》××之规定，应当以××罪追究其刑事责任。建议判处被告人张某某××以下刑罚，并处罚金。"]
+    texts = ["公诉机关起诉指控，被告人张某某秘密窃取他人财物，价值2210元，××数额较大，其行为已触犯《中华人民共和国刑法》××之规定，应当以××罪追究其刑事责任。建议判处被告人张某某××以下刑罚，并处罚金。"]
     # ans = "盗窃"
-    predicts = lora_predict(config.MODEL_NAME,config.DATA_PATH,text)
+    predicts = lora_predict(config.MODEL_NAME,config.DATA_PATH,texts)
     print(predicts)
