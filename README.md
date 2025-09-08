@@ -20,3 +20,12 @@
     - 为了预测罪名，舍弃了有多罪名的案例，可以用top-p的方式来改进
 
 - huggingface-cli download Qwen/Qwen2.5-1.5B-Instruct --local-dir model/Qwen2.5-1.5B-Instruct
+
+- transformers
+- pydantic
+- langchain
+- langchain-community
+- langchain_core
+- langchain_openai
+- peft
+- faiss-cpu

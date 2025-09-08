@@ -25,7 +25,7 @@ def lora_predict(model_path,data_path,texts):
     predicts = []
     with torch.no_grad():
         model.eval()
-        for text in tqdm.tqdm(texts,desc="predict"):
+        for text in tqdm.tqdm(texts,desc="lora_predict"):
             tokens = tokenizer.encode(text,truncation=True,return_tensors="pt").to(model.device)
             result = model(tokens).logits
             p = torch.softmax(result,dim=-1)[0]
