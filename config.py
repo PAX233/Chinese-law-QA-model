@@ -1,5 +1,5 @@
-MODEL_NAME = './model/Qwen2.5-1.5B-Instruct'
-RAG_MODEL_NAME = './model/bge-base-zh'
+MODEL_NAME = 'Qwen/Qwen3-0.6B'
+RAG_MODEL_NAME = 'BAAI/bge-base-zh'
 DATA_PATH = './data'
 FAISS_PATH = './faiss'
 OUTPUT_PATH = './output'

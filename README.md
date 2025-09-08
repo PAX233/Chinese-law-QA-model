@@ -1,4 +1,7 @@
-- 数据集来源：[CAIL2018](https://github.com/china-ai-law-challenge/CAIL2018/)
+# 项目介绍
+ 使用lora微调模型预测罪名，通过rag根据罪名找到相似案件，最终将数据输入大模型预测罪犯，罚金，坐牢时间等
+
+# 数据集来源：[CAIL2018](https://github.com/china-ai-law-challenge/CAIL2018/)
 - 数据样例
     ```json
     {
@@ -16,16 +19,25 @@
             }
     }
     ```
+
+# 结果
+在valid数据集上的100条数据的结果
+```
+罪名准确率 0.9
+罪犯准确率 0.97
+罚金平均绝对误差 3058.1
+坐牢时间平均绝对误差 8.523333333333335
+```
+
+# 快速上手
+- 本项目使用cail2018数据集exercise_contest/data_train.json以及exercise_contest/data_valid.json
+- 在config中设置数据集路径，选择模型等，默认输出路径为output
+- ONLINE_MODEL用于最终的答案整合，需要修改api
+- 运行main.py
+- 运行eval.py评估
+
+# 其他
 - 缺点
     - 为了预测罪名，舍弃了有多罪名的案例，可以用top-p的方式来改进
-
-- huggingface-cli download Qwen/Qwen2.5-1.5B-Instruct --local-dir model/Qwen2.5-1.5B-Instruct
-
-- transformers
-- pydantic
-- langchain
-- langchain-community
-- langchain_core
-- langchain_openai
-- peft
-- faiss-cpu
+- 可以使用hf download [模型名称] --local-dir [本地目录] 下载模型
+    例如：hf download Qwen/Qwen2.5-1.5B-Instruct --local-dir model/Qwen2.5-1.5B-Instruct

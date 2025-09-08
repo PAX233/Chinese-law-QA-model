@@ -1,0 +1,8 @@
+transformers==4.56.1
+pydantic==2.11.7
+langchain==0.3.27
+langchain-community==0.3.29
+langchain-core==0.3.75
+langchain-openai==0.3.32
+peft==0.17.1
+faiss-cpu==1.12.0

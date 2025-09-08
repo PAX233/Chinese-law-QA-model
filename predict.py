@@ -20,23 +20,56 @@ def parser_docs(docs):
     return ''.join(res)
 
 def merge_res(all_res):
-    death=False
-    imprisonment=False
+    # 初始化默认值（避免None影响逻辑判断）
+    death = False
+    imprisonment = False
+    
+    # 处理"是否死刑"和"是否无期"（取逻辑或，忽略None值）
     for res in all_res:
-        death=death or res["是否死刑"]
-        imprisonment=imprisonment or res["是否无期"]
-    month=[s["有期徒刑"] for s in all_res if not s["是否死刑"] and not s["是否无期"]]
-    money=[s["罚金"] for s in all_res]
-    if len(month)==0:
-        month=0
-    else:
-        month=sum(month)/len(month)
-    money=sum(money)/len(money)
-    all_res[0]["有期徒刑"]=month
-    all_res[0]["是否死刑"]=death
-    all_res[0]["是否无期"]=imprisonment
-    all_res[0]["罚金"]=money
-    return all_res[0]
+        # 仅当值为布尔型时才参与判断（排除None）
+        if res.get("是否死刑") is not None:
+            death = death or res["是否死刑"]
+        if res.get("是否无期") is not None:
+            imprisonment = imprisonment or res["是否无期"]
+    
+    # 处理"有期徒刑"（过滤无效值，计算有效数值的平均值）
+    valid_months = []
+    for res in all_res:
+        # 排除死刑/无期的情况，且有期徒刑不为None且为数值
+        if (res.get("是否死刑") is False) and (res.get("是否无期") is False):
+            month = res.get("有期徒刑")
+            if month is not None and isinstance(month, (int, float)):
+                valid_months.append(month)
+    # 无有效数据时默认0（可根据业务需求改为None）
+    month = sum(valid_months) / len(valid_months) if valid_months else 0
+    
+    # 处理"罚金"（过滤None，计算有效数值的平均值）
+    valid_money = []
+    for res in all_res:
+        money = res.get("罚金")
+        if money is not None and isinstance(money, (int, float)):
+            valid_money.append(money)
+    # 无有效数据时默认0（可根据业务需求改为None）
+    money = sum(valid_money) / len(valid_money) if valid_money else 0
+    
+    # 构造合并结果（基于第一个结果，覆盖计算后的值）
+    # 防止all_res为空（极端情况处理）
+    if not all_res:
+        return {
+            "是否死刑": death,
+            "是否无期": imprisonment,
+            "有期徒刑": month,
+            "罚金": money
+        }
+    
+    merged = all_res[0].copy()  # 复制第一个结果，避免修改原数据
+    merged["是否死刑"] = death
+    merged["是否无期"] = imprisonment
+    merged["有期徒刑"] = month
+    merged["罚金"] = money
+    
+    return merged
+
 
 
 
